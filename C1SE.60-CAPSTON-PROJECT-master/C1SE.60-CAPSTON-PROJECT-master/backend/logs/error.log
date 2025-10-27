@@ -1,0 +1,8 @@
+2025-10-26 08:00:29 error: Registration error: No database selected - Stack: Error
+    at Query.run (/app/node_modules/sequelize/lib/dialects/mysql/query.js:52:25)
+    at /app/node_modules/sequelize/lib/sequelize.js:315:28
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+    at async MySQLQueryInterface.select (/app/node_modules/sequelize/lib/dialects/abstract/query-interface.js:407:12)
+    at async Function.findAll (/app/node_modules/sequelize/lib/model.js:1140:21)
+    at async Function.findOne (/app/node_modules/sequelize/lib/model.js:1240:12)
+    at async register (/app/src/controllers/auth.controller.js:125:28)

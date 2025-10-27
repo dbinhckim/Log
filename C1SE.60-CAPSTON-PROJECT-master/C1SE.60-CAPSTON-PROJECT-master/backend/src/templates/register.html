@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký</title>
+    <!-- SỬA: Link CSS khi được phục vụ bởi backend -->
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Link thư viện Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- ĐÃ XÓA: Đoạn <style> thừa cho badge -->
+</head>
+<body>
+
+    <!-- Thanh Menu Ngang (Navbar) -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- SỬA: Link logo về trang chủ (là /login) -->
+            <a href="/login" class="navbar-logo">C1SE.60</a>
+
+            <!-- Các link điều hướng chính -->
+            <nav class="navbar-links">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-newspaper fa-fw"></i> Tin Tuyển Dụng</a></li>
+                    <li><a href="#"><i class="fa-solid fa-address-card fa-fw"></i> Hồ Sơ Ứng Viên</a></li>
+                    <li><a href="#"><i class="fa-solid fa-lightbulb fa-fw"></i> Tin Tức</a></li>
+                </ul>
+            </nav>
+
+            <!-- Các nút bấm bên phải -->
+            <div class="navbar-buttons">
+                <a href="/login" class="nav-button btn-secondary"><i class="fa-solid fa-upload fa-fw"></i> Đăng Tin Tuyển Dụng</a>
+                <a href="/register" class="nav-button btn-primary"><i class="fa-solid fa-plus fa-fw"></i> Tạo Hồ Sơ Việc Làm</a>
+                <!-- Link Đăng nhập/Đăng ký -->
+                <div class="nav-auth-links">
+                     <!-- SỬA: Link dùng route của backend -->
+                    <a href="/login">Đăng Nhập</a>
+                    <span>/</span>
+                    <a href="/register" class="active">Đăng Ký</a>
+                </div>
+            </div>
+             <!-- Nút Hamburger cho mobile -->
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+         <!-- Menu mobile (ẩn mặc định) -->
+        <div class="navbar-mobile-menu" id="navbarMobileMenu">
+             <nav class="navbar-links-mobile">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-newspaper fa-fw"></i> Tin Tuyển Dụng</a></li>
+                    <li><a href="#"><i class="fa-solid fa-address-card fa-fw"></i> Hồ Sơ Ứng Viên</a></li>
+                    <li><a href="#"><i class="fa-solid fa-lightbulb fa-fw"></i> Tin Tức</a></li>
+                </ul>
+            </nav>
+            <div class="navbar-buttons-mobile">
+                 <a href="/login" class="nav-button btn-secondary"><i class="fa-solid fa-upload fa-fw"></i> Đăng Tin Tuyển Dụng</a>
+                <a href="/register" class="nav-button btn-primary"><i class="fa-solid fa-plus fa-fw"></i> Tạo Hồ Sơ Việc Làm</a>
+            </div>
+             <div class="nav-auth-links-mobile">
+                 <!-- SỬA: Link dùng route của backend -->
+                <a href="/login">Đăng Nhập</a>
+                <span>/</span>
+                <a href="/register" class="active">Đăng Ký</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container chính (Vẫn giữ nguyên để căn giữa form) -->
+    <div class="main-container">
+        <div class="form-container">
+            <h2>ĐĂNG KÝ TÀI KHOẢN MIỄN PHÍ</h2>
+
+             <!-- SỬA: action trỏ đến API endpoint, thêm id -->
+            <form id="register-form" method="POST" action="/api/auth/register">
+
+                <div class="input-group">
+                    <i class="fa-solid fa-briefcase fa-fw"></i>
+                    <label for="role">Loại tài khoản</label>
+                    <select id="role" name="role" required>
+                        <option value="" disabled selected hidden>-- Người tìm việc hay Nhà tuyển dụng? --</option>
+                        <option value="applicant">Người ứng tuyển (Tìm việc)</option> <!-- Giá trị phải khớp backend (applicant/recruiter) -->
+                        <option value="recruiter">Người tuyển dụng</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-user fa-fw"></i>
+                    <label for="fullName">Họ và tên (*)</label> <!-- name="fullName" -->
+                    <input type="text" id="fullName" name="fullName" placeholder="Họ và tên (*)" required>
+                </div>
+
+                <div class="input-group">
+                    <button type="button" id="toggle-password" class="toggle-password-btn" aria-label="Hiển thị mật khẩu">
+                         
+                    </button>
+
+                    <i class="fa-solid fa-at fa-fw"></i>
+                    <label for="username">Tên đăng nhập (*)</label> <!-- name="username" -->
+                    <input type="text" id="username" name="username" placeholder="Tên đăng nhập (*)" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope fa-fw"></i>
+                    <label for="email">Email (*)</label> <!-- name="email" -->
+                    <input type="email" id="email" name="email" placeholder="Email (*)" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock fa-fw"></i>
+                    <label for="password">Mật khẩu (*)</label>
+                    <input type="password" id="password" name="password" placeholder="Mật khẩu (*)" required>
+                </div>
+
+                <!-- Password strength and requirements -->
+                <div class="password-feedback" id="password-feedback">
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-bar-fill" id="strength-fill"></div>
+                        </div>
+                        <span class="strength-text" id="strength-text">Yếu</span>
+                    </div>
+
+                    <div class="password-requirements" id="password-requirements">
+                        <div class="requirement" id="req-length"><i class="fa-regular fa-circle"></i><span>8+ ký tự</span></div>
+                        <div class="requirement" id="req-uppercase"><i class="fa-regular fa-circle"></i><span>Ít nhất 1 chữ hoa</span></div>
+                        <div class="requirement" id="req-special"><i class="fa-regular fa-circle"></i><span>Ít nhất 1 ký tự đặc biệt</span></div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock fa-fw"></i>
+                    <label for="confirm_password">Xác nhận mật khẩu (*)</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Xác nhận mật khẩu (*)" required>
+                </div>
+                
+                <!-- Nút hiển thị/ẩn mật khẩu -->
+ 
+
+                <div class="input-group-checkbox">
+                    <input type="checkbox" id="agree_terms" name="agree_terms" value="agree">
+                     <!-- SỬA: Link dùng route của backend -->
+                    <label for="agree_terms">Tôi đồng ý với các <a href="/terms">điều khoản sử dụng</a>.</label>
+                </div>
+
+                <button type="submit">Đăng ký tài khoản</button>
+                 <!-- Phần tử hiển thị thông báo -->
+                <p id="success-message" class="alert alert-success" style="display: none; margin-top: 1rem;"></p>
+                <p id="error-message" class="alert alert-danger" style="display: none; margin-top: 1rem;"></p>
+            </form>
+
+            <div class="form-link">
+                <!-- SỬA: Link dùng route của backend -->
+                <p>Bạn đã có tài khoản? <a href="/login">Đăng nhập ngay</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Xử lý nút hiển thị/ẩn mật khẩu
+            const toggleBtn = document.getElementById('toggle-password');
+            const passwordInputs = [
+                document.getElementById('password'),
+                document.getElementById('confirm_password')
+            ];
+            
+            if (toggleBtn && passwordInputs.every(input => input)) {
+                const toggleIcon = toggleBtn.querySelector('i');
+                
+                toggleBtn.addEventListener('click', function() {
+                    const isVisible = passwordInputs[0].type === 'password';
+                    const newType = isVisible ? 'text' : 'password';
+                    
+                    // Thay đổi type cho cả hai trường mật khẩu
+                    passwordInputs.forEach(input => input.type = newType);
+                    
+                    // Cập nhật icon
+                    toggleIcon.classList.toggle('fa-eye', isVisible);
+                    toggleIcon.classList.toggle('fa-eye-slash', !isVisible);
+                });
+            }
+
+
+            // --- Xử lý Placeholder cho Select ---
+             // (Giữ nguyên code này)
+            document.querySelectorAll('select').forEach(select => {
+                function updateColor() {
+                    if (select.value) {
+                         // SỬA: Thêm class thay vì style trực tiếp
+                        select.classList.add('has-value');
+                    } else {
+                        select.classList.remove('has-value');
+                    }
+                }
+                select.addEventListener('change', updateColor);
+                updateColor();
+            });
+
+            // --- Xử lý thông báo độ mạnh mật khẩu (dạng thanh) ---
+             // (Giữ nguyên code này)
+            const passwordInput = document.getElementById('password');
+            const feedback = document.getElementById('password-feedback');
+            const strengthFill = document.getElementById('strength-fill');
+            const strengthText = document.getElementById('strength-text');
+            const passwordReqs = document.getElementById('password-requirements');
+            const reqAll = document.getElementById('req-all');
+
+            if (passwordInput && feedback && strengthFill && strengthText) {
+                // Always show feedback (we want it visible on page load)
+                feedback.classList.add('visible');
+
+                const reqLength = document.getElementById('req-length');
+                const reqUpper = document.getElementById('req-uppercase');
+                const reqSpecial = document.getElementById('req-special');
+
+                const checkFlags = (password) => {
+                    return {
+                        length: /.{8,}/.test(password),
+                        uppercase: /[A-Z]/.test(password),
+                        special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+                    };
+                };
+
+                const updateRequirementUI = (el, ok) => {
+                    if (!el) return;
+                    el.classList.toggle('valid', ok);
+                    const icon = el.querySelector('i');
+                    if (icon) {
+                        // use solid check when valid, regular circle when not
+                        icon.className = ok ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+                    }
+                };
+
+                passwordInput.addEventListener('input', function() {
+                    const pass = passwordInput.value;
+
+                    // Evaluate flags
+                    const flags = checkFlags(pass);
+                    const score = (flags.length ? 1 : 0) + (flags.uppercase ? 1 : 0) + (flags.special ? 1 : 0);
+                    const isAllValid = score === 3;
+
+                    // Update per-requirement UI
+                    updateRequirementUI(reqLength, flags.length);
+                    updateRequirementUI(reqUpper, flags.uppercase);
+                    updateRequirementUI(reqSpecial, flags.special);
+
+                    // Update strength bar
+                    strengthFill.style.width = `${(score / 3) * 100}%`;
+                    strengthFill.className = 'strength-bar-fill ' + 
+                        (score === 0 ? 'weak' : 
+                         score === 1 ? 'medium' : 
+                         score === 2 ? 'strong' : 'very-strong');
+
+                    // Update strength text
+                    strengthText.textContent = 
+                        score === 0 ? 'Yếu' :
+                        score === 1 ? 'Trung bình' :
+                        score === 2 ? 'Mạnh' : 'Rất mạnh';
+
+                    // Make the text color match the fill color (read computed style)
+                    const fillColor = getComputedStyle(strengthFill).backgroundColor;
+                    if (fillColor) strengthText.style.color = fillColor;
+
+                    // Toggle overall all-valid class
+                    passwordReqs.classList.toggle('all-valid', isAllValid);
+                });
+
+                // Initialize UI on load with current value (in case of autofill)
+                passwordInput.dispatchEvent(new Event('input'));
+            } else {
+                console.error("Password strength elements not found.");
+            }
+
+            // ĐÃ XÓA: Code JavaScript cho badge nhỏ
+
+            // --- Xử lý menu mobile ---
+             // (Giữ nguyên code này)
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbarMobileMenu = document.getElementById('navbarMobileMenu');
+             if (navbarToggle && navbarMobileMenu) { /* ... code xử lý toggle menu ... */ }
+
+
+            // --- Xử lý Submit Form Đăng Ký bằng JavaScript (AJAX) ---
+             // (Giữ nguyên code này)
+            const registerForm = document.getElementById('register-form');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+
+             if (registerForm && successMessage && errorMessage) {
+                 registerForm.addEventListener('submit', async function(event) { /* ... code fetch ... */ });
+             } else {
+                 console.error("Register form elements not found.");
+             }
+
+        });
+    </script>
+
+</body>
+</html>
+

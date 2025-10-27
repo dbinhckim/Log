@@ -1,0 +1,71 @@
+# version: '3' # Xóa dòng này nếu muốn, không bắt buộc
+
+services:
+  backend:
+    build:
+      context: ./backend # Thư mục chứa Dockerfile và code backend
+      dockerfile: Dockerfile
+    container_name: cs60_backend
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount toàn bộ code backend vào /app để live reload
+      - ./backend:/app
+      # THÊM LẠI: Mount volume ẩn danh để bảo vệ node_modules
+      # Dòng này phải nằm SAU dòng mount code chính
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      # Thêm các biến môi trường kết nối DB
+      DB_HOST: mysql
+      DB_USER: cs60user
+      DB_PASSWORD: cs60password
+      DB_NAME: cs60_recruitment
+      JWT_SECRET: 'your_strong_jwt_secret_here' # Thay bằng secret mạnh
+      JWT_EXPIRES_IN: '1d'
+      # Thêm các biến môi trường khác nếu cần (PORT...)
+    networks:
+      - cs60_network
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: cs60_mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: cs60_recruitment
+      MYSQL_USER: cs60user
+      MYSQL_PASSWORD: cs60password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      # Ánh xạ cổng 3306 của container ra cổng 3307 trên máy host
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d # Đảm bảo thư mục này tồn tại
+    networks:
+      - cs60_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: cs60_phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: rootpassword
+    ports:
+      - "8080:80"
+    networks:
+      - cs60_network
+    depends_on:
+      - mysql
+
+networks:
+  cs60_network:
+
+volumes:
+  mysql_data:
+
